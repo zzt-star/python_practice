@@ -1,0 +1,32 @@
+digraph {
+	bgcolor=white rankdir=LR size="8,5"
+	X [label="输入 X
+[N, C_in, H, W]" fillcolor="#a6cee3" fontname=Helvetica shape=box style=filled]
+	conv1 [label="3×3 Conv
+stride=s" fillcolor="#1f78b4" fontname=Helvetica shape=box style=filled]
+	bn1 [label=BatchNorm fillcolor="#b2df8a" fontname=Helvetica shape=box style=filled]
+	relu1 [label=ReLU fillcolor="#33a02c" fontname=Helvetica shape=box style=filled]
+	conv2 [label="3×3 Conv
+stride=1" fillcolor="#1f78b4" fontname=Helvetica shape=box style=filled]
+	bn2 [label=BatchNorm fillcolor="#b2df8a" fontname=Helvetica shape=box style=filled]
+	skip [label="跳跃连接
+(Identity)" fillcolor="#fb9a99" fontname=Helvetica shape=box style=filled]
+	conv1x1 [label="1×1 Conv
+stride=s (可选)" fillcolor="#e31a1c" fontname=Helvetica shape=box style=filled]
+	add [label=Add fillcolor="#fdbf6f" fontname=Helvetica shape=circle style=filled]
+	relu_out [label=ReLU fillcolor="#cab2d6" fontname=Helvetica shape=box style=filled]
+	Y [label="输出 Y
+[N, C_out, H_out, W_out]" fillcolor="#ffff99" fontname=Helvetica shape=box style=filled]
+	X -> conv1
+	conv1 -> bn1
+	bn1 -> relu1
+	relu1 -> conv2
+	conv2 -> bn2
+	bn2 -> add
+	X -> conv1x1
+	conv1x1 -> add
+	X -> skip
+	skip -> add
+	add -> relu_out
+	relu_out -> Y
+}
